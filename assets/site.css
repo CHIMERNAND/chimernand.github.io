@@ -62,6 +62,7 @@ a:hover { color: var(--ink); }
 .game.av { --g-bg: #15171c; --g-ink: #efe9df; --g-mute: #aaa59c; --g-accent: #f0a54a; --g-rule: rgba(239,233,223,.14); }
 .game.rs { --g-bg: #1a140f; --g-ink: #f1e8dc; --g-mute: #b8ab99; --g-accent: #e59a4f; --g-rule: rgba(241,232,220,.14); }
 .game.se { --g-bg: #120d22; --g-ink: #ece6ff; --g-mute: #aea3cf; --g-accent: #f5c451; --g-rule: rgba(236,230,255,.14); }
+.game.wf { --g-bg: #1c140f; --g-ink: #f3e6d3; --g-mute: #b5a48f; --g-accent: #ffcf8f; --g-rule: rgba(243,230,211,.14); }
 .game.pa { --g-bg: #0b1013; --g-ink: #e8eef2; --g-mute: #9fb0b8; --g-accent: #ffb347; --g-rule: rgba(232,238,242,.14); }
 .game .body { padding: clamp(1.5rem, 4vw, 3rem); display: flex; flex-direction: column; gap: 1.25rem; }
 .game .id { display: flex; align-items: center; gap: 1rem; }
