@@ -6,3 +6,5 @@ The Clarke Studios home page, served by GitHub Pages at https://clarkestudios.co
 - `/.well-known/apple-app-site-association`: lets Kitchen Table: Five Hundred invite links (`/five-hundred-site/join/…`) open the app and its App Clip. Don't move or rename it.
 - `app-ads.txt`: authorizes Google AdMob to sell ads in Rust & Shine (publisher pub-7657316151978846). AdMob crawls it at the root of the developer website, so keep it at https://clarkestudios.com/app-ads.txt.
 - Game pages live in their own repos and appear under this domain: `five-hundred-site` → `/five-hundred-site/`, `periapsis-site` → `/periapsis-site/`.
+- `rules/`: plain-English rules pages for 500 and Euchre (`/rules/`, `/rules/five-hundred/`, `/rules/euchre/`), styled by `assets/rules.css`. They follow the rules as Kitchen Table deals them; update them if the game's default rules change.
+- App Store links use the short form `https://apps.apple.com/app/id<app id>`. To count downloads from the site, make a campaign link in App Store Connect (Analytics > Acquisition > Campaigns) and add its `pt`, `ct` and `mt` parameters to these links.

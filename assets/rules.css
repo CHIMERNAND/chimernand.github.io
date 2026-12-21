@@ -1,0 +1,30 @@
+/* card game rules pages */
+.rules { padding: clamp(2.5rem, 7vw, 5rem) 0 clamp(3rem, 7vw, 5rem); }
+.rules .wrap { max-width: 46rem; }
+.rules h1 { font: 400 clamp(2.2rem, 5.5vw, 3.6rem)/1.05 var(--serif); letter-spacing: -0.02em; margin: 0 0 1.25rem; text-wrap: balance; }
+.rules .lede { font-size: clamp(1.05rem, 1.6vw, 1.2rem); color: var(--ink-2); margin: 0 0 1.5rem; }
+.rules h2 { font: 500 clamp(1.4rem, 2.6vw, 1.8rem)/1.15 var(--serif); letter-spacing: -0.01em; margin: 2.75rem 0 .75rem; padding-top: 1rem; border-top: 1px solid var(--rule); }
+.rules h3 { font: 600 1.05rem/1.3 var(--sans); margin: 1.5rem 0 .35rem; }
+.rules p, .rules li { color: var(--ink-2); }
+.rules ul, .rules ol { padding-left: 1.25rem; }
+.rules li { margin: .35rem 0; }
+.rules .quick { list-style: none; padding: 1.1rem 1.25rem; margin: 0 0 1rem; background: var(--paper-2); border: 1px solid var(--rule); border-radius: var(--radius); }
+.rules .quick li { margin: .3rem 0; }
+.rules .quick b { color: var(--ink); }
+.rules .scroll { overflow-x: auto; }
+.rules table { border-collapse: collapse; width: 100%; font-size: .95rem; margin: .75rem 0 1rem; font-variant-numeric: tabular-nums; }
+.rules th, .rules td { border-bottom: 1px solid var(--rule); padding: .5rem .6rem; text-align: right; color: var(--ink-2); }
+.rules th { color: var(--ink); font-weight: 600; }
+.rules th:first-child, .rules td:first-child { text-align: left; }
+.rules .play { margin: 2.75rem 0 0; padding: 1.5rem; background: #0d2a33; color: #f1ead8; border-radius: var(--radius); }
+.rules .play h2 { border: 0; padding: 0; margin: 0 0 .5rem; color: #f1ead8; }
+.rules .play p { color: #d9d3c2; margin: 0 0 1rem; }
+.rules .play .get { display: inline-block; background: #e8c98a; color: #0d2a33; text-decoration: none; font-weight: 600; font-size: .95rem; border-radius: 999px; padding: .65rem 1.3rem; }
+.rules .play .get:hover { background: #f1dcae; color: #0d2a33; }
+.rules .play .more { margin: 1rem 0 0; font-size: .9rem; }
+.rules .play .more a { color: #e8c98a; }
+.rules .cards { list-style: none; padding: 0; display: grid; gap: 1rem; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.rules .cards a { display: block; height: 100%; padding: 1.25rem; border: 1px solid var(--rule); border-radius: var(--radius); background: color-mix(in srgb, var(--paper) 60%, white); text-decoration: none; color: var(--ink-2); }
+.rules .cards a:hover { border-color: var(--brick); }
+.rules .cards b { display: block; font: 500 1.35rem/1.2 var(--serif); color: var(--ink); margin-bottom: .35rem; }
+@media (max-width: 600px) { .rules .cards { grid-template-columns: 1fr; } }
