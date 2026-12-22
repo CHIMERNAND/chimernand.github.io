@@ -3,6 +3,8 @@
 The Clarke Studios home page, served by GitHub Pages at https://clarkestudios.com/ (DNS on Cloudflare).
 
 - `index.html`, `404.html`, `assets/`: the studio site. Fonts (Fraunces, Instrument Sans; SIL Open Font License) are hosted here so the site makes no third-party requests.
+- The home page has an iOS games section (`#ios`) and a Desktop games section (`#desktop`). The desktop section shows a placeholder until the first game is ready; the comment above it in `index.html` says how to add one.
+- `assets/img/social-card.png`: the 1200x630 picture shown when the site is shared as a link.
 - `/.well-known/apple-app-site-association`: lets Kitchen Table: Five Hundred invite links (`/five-hundred-site/join/…`) open the app and its App Clip. Don't move or rename it.
 - `app-ads.txt`: authorizes Google AdMob to sell ads in all the studio's games that show ads: Rust & Shine, Kitchen Table, Workshop Flow, Periapsis, Ashen Veins, Crystal Hive and Sunken Elixir (publisher pub-7657316151978846). AdMob crawls it at the root of the developer website, so keep it at https://clarkestudios.com/app-ads.txt.
 - Game pages live in their own repos and appear under this domain: `five-hundred-site` → `/five-hundred-site/`, `periapsis-site` → `/periapsis-site/`.
