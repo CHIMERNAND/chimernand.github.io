@@ -4,25 +4,33 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Clarke Studios — Small games, made with care</title>
-<meta name="description" content="Clarke Studios makes thoughtful games for iPhone: Kitchen Table: 500 &amp; Euchre, Periapsis, Ashen Veins, Crystal Hive and Rust &amp; Shine, all on the App Store. Fair prices, no tracking of our own, real support.">
+<meta name="description" content="Clarke Studios is an independent game studio. Games for iPhone and iPad, with desktop games to come: Kitchen Table: 500 &amp; Euchre, Periapsis, Ashen Veins, Crystal Hive and Rust &amp; Shine, all on the App Store. Fair prices, no tracking of our own, real support.">
 <link rel="canonical" href="https://clarkestudios.com/">
 <meta property="og:title" content="Clarke Studios">
-<meta property="og:description" content="Small games, made with care. Five on the App Store. Fair prices, no tracking of our own, real support.">
+<meta property="og:description" content="An independent game studio. Five games on the App Store, desktop games to come. Fair prices, no tracking of our own, real support.">
 <meta property="og:url" content="https://clarkestudios.com/">
 <meta property="og:type" content="website">
+<meta property="og:site_name" content="Clarke Studios">
+<meta property="og:image" content="https://clarkestudios.com/assets/img/social-card.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Clarke Studios: small games, made with care.">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"Clarke Studios","url":"https://clarkestudios.com/","email":"support@clarkestudios.com"}</script>
 <meta name="theme-color" content="#f3ede2">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="/assets/fonts/fraunces.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/site.css">
 </head>
 <body>
-<a class="skip" href="#games">Skip to the games</a>
+<a class="skip" href="#ios">Skip to the games</a>
 
 <header class="top">
   <div class="wrap">
     <a class="mark" href="/" aria-label="Clarke Studios, home">Clarke <span>Studios</span></a>
     <nav aria-label="Main">
-      <a href="#games">Games</a>
+      <a href="#ios">iOS games</a>
+      <a href="#desktop">Desktop games</a>
       <a href="/rules/">Rules</a>
       <a class="opt" href="#how">How we work</a>
       <a href="#support">Support</a>
@@ -33,9 +41,21 @@
 <main>
   <section class="hero">
     <div class="wrap">
-      <p class="eyebrow">An independent game studio</p>
-      <h1>Small games, made with <em>care.</em></h1>
-      <p class="lede">Clarke Studios makes thoughtful games for iPhone. Card nights at the kitchen table, rocket math among the planets. Each one is built to be played, not to keep you hooked.</p>
+      <div class="intro">
+        <h1>Small games, made with <em>care.</em></h1>
+        <p class="lede">Clarke Studios is an independent game studio. We make card nights at the kitchen table, rocket math among the planets, and other games built to be played, not to keep you hooked.</p>
+        <div class="cta">
+          <a class="btn solid" href="#ios">See the iOS games</a>
+          <a class="btn" href="#desktop">Desktop games</a>
+        </div>
+      </div>
+      <div class="fan" aria-hidden="true">
+        <img src="/assets/img/periapsis-play.webp" width="600" height="1300" alt="">
+        <img src="/assets/img/crystalhive-play.webp" width="600" height="1303" alt="">
+        <img src="/assets/img/fivehundred-play.webp" width="600" height="1300" alt="">
+      </div>
+    </div>
+    <div class="wrap">
       <ul class="promises" aria-label="Our promises">
         <li>Fair, upfront prices</li>
         <li>No tracking of our own</li>
@@ -45,20 +65,22 @@
     </div>
   </section>
 
-  <section id="games" aria-labelledby="games-title">
+  <section id="ios" class="platform" aria-labelledby="ios-title">
+    <span id="games"></span>
     <div class="wrap">
       <div class="section-head">
-        <h2 id="games-title">Our games</h2>
-        <p>Five on the App Store, more on the way</p>
+        <h2 id="ios-title">iOS games</h2>
+        <p>Five on the App Store, two on the way</p>
       </div>
 
+      <h3 class="group">Available now</h3>
       <div class="games">
-        <article class="game fh" aria-labelledby="fh-title">
+        <article class="game fh feature" aria-labelledby="fh-title">
           <div class="body">
             <div class="id">
               <img src="/assets/img/fivehundred-icon.webp" width="64" height="64" alt="Kitchen Table: 500 &amp; Euchre app icon">
               <div>
-                <h3 id="fh-title">Kitchen Table: 500 &amp; Euchre</h3>
+                <h4 id="fh-title">Kitchen Table: 500 &amp; Euchre</h4>
                 <p class="kind">Card game · iPhone</p>
               </div>
             </div>
@@ -89,7 +111,7 @@
             <div class="id">
               <img src="/assets/img/periapsis-icon.webp" width="64" height="64" alt="Periapsis: Claim the System app icon">
               <div>
-                <h3 id="pa-title">Periapsis: Claim the System</h3>
+                <h4 id="pa-title">Periapsis: Claim the System</h4>
                 <p class="kind">Strategy · iPhone</p>
               </div>
             </div>
@@ -119,7 +141,7 @@
             <div class="id">
               <img src="/assets/img/ashenveins-icon.webp" width="64" height="64" alt="Ashen Veins app icon">
               <div>
-                <h3 id="av-title">Ashen Veins</h3>
+                <h4 id="av-title">Ashen Veins</h4>
                 <p class="kind">Action platformer · iPhone</p>
               </div>
             </div>
@@ -150,7 +172,7 @@
             <div class="id">
               <img src="/assets/img/crystalhive-icon.webp" width="64" height="64" alt="Crystal Hive app icon">
               <div>
-                <h3 id="ch-title">Crystal Hive</h3>
+                <h4 id="ch-title">Crystal Hive</h4>
                 <p class="kind">Arcade · iPhone</p>
               </div>
             </div>
@@ -174,12 +196,13 @@
             <img src="/assets/img/crystalhive-play.webp" width="600" height="1300" loading="lazy" alt="Crystal Hive: a glowing ball rolling down a violet crystal track in the Amethyst biome.">
           </div>
         </article>
-         <article class="game rs" aria-labelledby="rs-title">
+
+        <article class="game rs" aria-labelledby="rs-title">
           <div class="body">
             <div class="id">
               <img src="/assets/img/rustandshine-icon.webp" width="64" height="64" alt="Rust &amp; Shine app icon">
               <div>
-                <h3 id="rs-title">Rust &amp; Shine</h3>
+                <h4 id="rs-title">Rust &amp; Shine</h4>
                 <p class="kind">Restoration · iPhone and iPad</p>
               </div>
             </div>
@@ -203,13 +226,16 @@
             <img src="/assets/img/rustandshine-play.webp" width="600" height="1304" loading="lazy" alt="Rust &amp; Shine: wire-brushing orange rust off a chrome hubcap.">
           </div>
         </article>
+      </div>
 
+      <h3 class="group">Coming next</h3>
+      <div class="games">
         <article class="game se" aria-labelledby="se-title">
           <div class="body">
             <div class="id">
               <img src="/assets/img/sunkenelixir-icon.webp" width="64" height="64" alt="Sunken Elixir app icon">
               <div>
-                <h3 id="se-title">Sunken Elixir</h3>
+                <h4 id="se-title">Sunken Elixir</h4>
                 <p class="kind">Puzzle · iPhone</p>
               </div>
             </div>
@@ -217,7 +243,7 @@
             <p class="desc">Pour glowing elixirs until each glass holds one. Heavy elixirs sink straight through light ones, so every pour reshapes the whole glass.</p>
             <ul class="facts">
               <li><b>Play</b>Tap to pick up, tap to pour</li>
-              <li><b>Levels</b>30, each with a proven par</li>
+              <li><b>Levels</b>60, each with a proven par</li>
               <li><b>Online</b>Plays fully offline</li>
               <li><b>Price</b>Will be free with ads. One purchase removes them</li>
               <li><b>Privacy</b>No analytics or tracking of our own</li>
@@ -239,7 +265,7 @@
             <div class="id">
               <img src="/workshop-flow-site/img/icon.webp" width="64" height="64" alt="Workshop Flow app icon">
               <div>
-                <h3 id="wf-title">Workshop Flow</h3>
+                <h4 id="wf-title">Workshop Flow</h4>
                 <p class="kind">Logic puzzle · iPhone</p>
               </div>
             </div>
@@ -262,8 +288,28 @@
             <img src="/workshop-flow-site/img/guided.webp" width="600" height="1304" loading="lazy" alt="Workshop Flow, level 1: two glowing belts to turn so the arrows lead from the source to the bin.">
           </div>
         </article>
+      </div>
+    </div>
+  </section>
 
-     </div>
+  <section id="desktop" class="platform" aria-labelledby="desktop-title">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="desktop-title">Desktop games</h2>
+        <p>In the works</p>
+      </div>
+
+      <!-- When a desktop game is ready to share, replace the .soon block below with:
+           <div class="games"> <article class="game feature wide"> ... </article> </div>
+           Copy the inside from an iOS card. "wide" shows a landscape (16:9) screenshot whole.
+           Give the game its own colors in assets/site.css, next to .game.fh. -->
+      <div class="soon">
+        <div>
+          <h3>Our first desktop games are on the way.</h3>
+          <p>We're building for the bigger screen too. Each game will get its place here once there's something worth showing.</p>
+        </div>
+        <div class="window" aria-hidden="true"><span class="bar"><i></i><i></i><i></i></span><span class="screen">C<b>.</b></span></div>
+      </div>
     </div>
   </section>
 
@@ -290,23 +336,57 @@
         <div>
           <p class="big">Something not right? Email <a href="mailto:support@clarkestudios.com">support@clarkestudios.com</a>.</p>
           <p>Tell us which game, which device, and what you expected to happen. We usually reply within two business days.</p>
+          <dl>
+            <div><dt>Report a player</dt><dd>For Kitchen Table online tables: <a href="mailto:reports@clarkestudios.com">reports@clarkestudios.com</a>, or use Report in the app.</dd></div>
+            <div><dt>This website</dt><dd>No cookies, no analytics and no third-party requests. The fonts are hosted here.</dd></div>
+          </dl>
         </div>
         <dl>
-          <div><dt>Kitchen Table</dt><dd><a href="/five-hundred-site/#support">Help and FAQ</a> · <a href="/five-hundred-site/#privacy">Privacy policy</a></dd></div>
+          <div><dt>Kitchen Table: 500 &amp; Euchre</dt><dd><a href="/five-hundred-site/#support">Help</a> · <a href="/five-hundred-site/#privacy">Privacy policy</a></dd></div>
+          <div><dt>Periapsis</dt><dd><a href="/periapsis-site/#support">Help</a> · <a href="/periapsis-site/#privacy">Privacy policy</a></dd></div>
+          <div><dt>Ashen Veins</dt><dd><a href="/ashen-veins-site/#support">Help</a> · <a href="/ashen-veins-site/#privacy">Privacy policy</a></dd></div>
+          <div><dt>Crystal Hive</dt><dd><a href="/crystal-hive-site/#support">Help</a> · <a href="/crystal-hive-site/#privacy">Privacy policy</a></dd></div>
+          <div><dt>Rust &amp; Shine</dt><dd><a href="/rust-and-shine-site/#support">Help</a> · <a href="/rust-and-shine-site/#privacy">Privacy policy</a></dd></div>
+          <div><dt>Sunken Elixir</dt><dd><a href="/sunken-elixir-site/#support">Help</a> · <a href="/sunken-elixir-site/#privacy">Privacy policy</a></dd></div>
+          <div><dt>Workshop Flow</dt><dd><a href="/workshop-flow-site/support.html">Help</a> · <a href="/workshop-flow-site/privacy.html">Privacy policy</a></dd></div>
           <div><dt>Card game rules</dt><dd><a href="/rules/five-hundred/">How to play 500</a> · <a href="/rules/euchre/">How to play Euchre</a></dd></div>
-          <div><dt>Periapsis</dt><dd><a href="/periapsis-site/#support">Help and FAQ</a> · <a href="/periapsis-site/#privacy">Privacy policy</a></dd></div>
-          <div><dt>Report a player</dt><dd>For Kitchen Table online tables: <a href="mailto:reports@clarkestudios.com">reports@clarkestudios.com</a>, or use Report in the app.</dd></div>
-          <div><dt>This website</dt><dd>No cookies, no analytics and no third-party requests. The fonts are hosted here.</dd></div>
         </dl>
       </div>
     </div>
   </section>
 </main>
 
-<footer class="foot">
-  <div class="wrap">
+<footer class="foot full">
+  <div class="wrap cols">
+    <div class="who">
+      <a class="mark" href="/">Clarke <span>Studios</span></a>
+      <p>An independent game studio.</p>
+    </div>
+    <nav aria-label="iOS games">
+      <h2>iOS games</h2>
+      <a href="/five-hundred-site/">Kitchen Table: 500 &amp; Euchre</a>
+      <a href="/periapsis-site/">Periapsis</a>
+      <a href="/ashen-veins-site/">Ashen Veins</a>
+      <a href="/crystal-hive-site/">Crystal Hive</a>
+      <a href="/rust-and-shine-site/">Rust &amp; Shine</a>
+      <a href="/sunken-elixir-site/">Sunken Elixir</a>
+      <a href="/workshop-flow-site/">Workshop Flow</a>
+    </nav>
+    <nav aria-label="Studio">
+      <h2>Studio</h2>
+      <a href="#desktop">Desktop games</a>
+      <a href="#how">How we work</a>
+      <a href="/rules/">Card game rules</a>
+    </nav>
+    <nav aria-label="Contact">
+      <h2>Contact</h2>
+      <a href="#support">Support</a>
+      <a href="mailto:support@clarkestudios.com">support@clarkestudios.com</a>
+    </nav>
+  </div>
+  <div class="wrap legal">
     <span>© 2026 Clarke Studios</span>
-    <span><a href="mailto:support@clarkestudios.com">support@clarkestudios.com</a></span>
+    <span>Apple, App Store, iPhone and iPad are trademarks of Apple Inc.</span>
   </div>
 </footer>
 </body>
