@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Scribble Table: drawing and coloring for kids · Clarke Studios</title>
+<meta name="description" content="Scribble Table is a drawing and coloring app for small children on iPad and iPhone, from Clarke Studios. More than 200 coloring pages, no ads, no purchases and no pop-ups.">
+<link rel="canonical" href="https://clarkestudios.com/scribble-table-site/">
+<meta property="og:title" content="Scribble Table: drawing and coloring for kids">
+<meta property="og:description" content="Scribble Table is a drawing and coloring app for small children on iPad and iPhone, from Clarke Studios. More than 200 coloring pages, no ads, no purchases and no pop-ups.">
+<meta property="og:image" content="https://clarkestudios.com/scribble-table-site/img/draw.webp">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/assets/fonts/fraunces.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:Fraunces;src:url(/assets/fonts/fraunces.woff2) format("woff2");font-weight:300 900;font-display:swap}
+@font-face{font-family:Fraunces;src:url(/assets/fonts/fraunces-italic.woff2) format("woff2");font-style:italic;font-weight:300 900;font-display:swap}
+@font-face{font-family:"Instrument Sans";src:url(/assets/fonts/instrument-sans.woff2) format("woff2");font-weight:400 700;font-display:swap}
+:root{color-scheme:dark;--bg:#111318;--bg2:#1a1d24;--ink:#efe9df;--mute:#a8a49c;--line:#2b2f38;--violet:#ffc93c;--glow:#ffe08a;--mint:#ffc93c}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 1.0625rem/1.6 "Instrument Sans",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:var(--violet);text-underline-offset:.18em}
+a:hover{color:var(--glow)}
+:focus-visible{outline:2px solid var(--glow);outline-offset:3px;border-radius:4px}
+.wrap{max-width:68rem;margin:0 auto;padding:0 1.5rem}
+header.top{border-bottom:1px solid var(--line)}
+header.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:1rem;height:4rem}
+.studio{color:var(--mute);text-decoration:none;font-size:.9rem;white-space:nowrap}
+.studio b{font:600 1rem Fraunces,serif;color:var(--ink)}
+.studio i{font-family:Fraunces,serif;color:var(--violet)}
+nav{display:flex;gap:1.4rem;font-size:.92rem}
+nav a{color:var(--mute);text-decoration:none;white-space:nowrap}
+nav a:hover{color:var(--ink)}
+.hero{display:grid;grid-template-columns:1fr;gap:2.5rem;padding-top:4.5rem;padding-bottom:4rem}
+.title{display:flex;align-items:center;gap:1.1rem;margin-bottom:1.4rem}
+.title img{width:84px;height:84px;border-radius:20px;box-shadow:0 0 0 1px var(--line),0 10px 40px -10px #ffc93c55}
+h1{font:500 clamp(2.6rem,6vw,4rem)/1 Fraunces,serif;margin:0;letter-spacing:-.01em}
+.kind{color:var(--mute);font-size:.92rem;margin-top:.35rem}
+.lede{font:italic 400 1.45rem/1.4 Fraunces,serif;color:var(--glow);margin:0 0 1rem;max-width:30ch}
+.hero p{max-width:36rem;color:#d9d3c8}
+.store{display:inline-block;margin-top:.9rem;background:var(--mint);color:var(--bg);text-decoration:none;font-weight:600;padding:.7rem 1.35rem;border-radius:999px}
+.store:hover{background:var(--glow);color:var(--bg)}
+.status{display:inline-flex;align-items:center;gap:.5rem;font-size:.9rem;color:var(--mint);margin-top:.6rem}
+.status:before{content:"";width:.55rem;height:.55rem;border-radius:50%;background:var(--mint);box-shadow:0 0 10px var(--mint)}
+.shots{display:flex;gap:1rem;justify-content:center;min-width:0}
+.hero>div{min-width:0}
+.shots img{width:31%;max-width:190px;height:auto;min-width:0;border-radius:18px;border:1px solid var(--line);box-shadow:0 20px 50px -20px #000}
+.shots img:nth-child(2){transform:translateY(-1.6rem)}
+section{padding:3.5rem 0;border-top:1px solid var(--line)}
+h2{font:500 2rem/1.15 Fraunces,serif;margin:0 0 1.5rem}
+.modes{display:grid;grid-template-columns:repeat(3,1fr);gap:1.25rem}
+.mode{background:var(--bg2);border:1px solid var(--line);border-radius:16px;padding:1.4rem}
+.mode h3{font:600 1.2rem Fraunces,serif;margin:0 0 .4rem;color:var(--ink)}
+.mode p{margin:0;color:var(--mute);font-size:.98rem}
+.facts{display:grid;grid-template-columns:repeat(4,1fr);gap:1.25rem;margin-top:2rem;padding:0;list-style:none}
+.facts li{border-top:1px solid var(--line);padding-top:.7rem;color:var(--mute);font-size:.95rem}
+.facts b{display:block;color:var(--ink);font-weight:600}
+.cols{display:grid;grid-template-columns:14rem 1fr;gap:2.5rem}
+.cols h2{margin:0}
+.prose h3{font:600 1.1rem Fraunces,serif;margin:1.6rem 0 .3rem}
+.prose h3:first-child{margin-top:0}
+.prose p{margin:0 0 .8rem;color:#d9d3c8;max-width:42rem}
+.updated{color:var(--mute);font-size:.9rem}
+.mail{font:500 1.35rem Fraunces,serif}
+footer{border-top:1px solid var(--line);padding:2rem 0 3rem;color:var(--mute);font-size:.9rem}
+footer .wrap{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap}
+@media (max-width:900px){.hero{grid-template-columns:1fr;gap:2.5rem;padding-top:3rem}.modes{grid-template-columns:1fr}.facts{grid-template-columns:1fr 1fr}.cols{grid-template-columns:1fr;gap:1rem}}
+@media (max-width:480px){nav{gap:1rem;font-size:.85rem}nav .opt{display:none}.title img{width:68px;height:68px}.facts{grid-template-columns:1fr}.lede{font-size:1.25rem}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+.wide{width:100%;height:auto;border-radius:14px;border:1px solid var(--line);box-shadow:0 24px 60px -24px #000;display:block}
+.gallery{display:grid;grid-template-columns:1fr 1fr;gap:1.25rem;margin-top:1.25rem}
+.gallery img{width:100%;height:auto;border-radius:12px;border:1px solid var(--line);display:block}
+.intro{display:grid;grid-template-columns:1.1fr .9fr;gap:3rem;align-items:end}
+@media (max-width:900px){.intro{grid-template-columns:1fr;gap:1rem}.gallery{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="studio" href="/"><b>Clarke</b> <i>Studios</i></a>
+  <nav><a class="opt" href="#play">The app</a><a href="#privacy">Privacy</a><a href="#support">Support</a></nav>
+</div></header>
+<main>
+<div class="wrap hero" id="play">
+  <div class="intro">
+    <div>
+      <div class="title"><img src="img/icon.webp" alt="Scribble Table app icon" width="84" height="84"><div><h1>Scribble Table</h1><div class="kind">Drawing and coloring · iPad and iPhone</div></div></div>
+      <p class="lede">Paper, crayons and nothing in the way.</p>
+    </div>
+    <div>
+      <p>A drawing app for children who can't read yet. Every button is a picture, every drawing saves by itself, and nothing pops up while they're busy.</p>
+      <span class="status">Coming to the App Store</span>
+    </div>
+  </div>
+  <img class="wide" src="img/draw.webp" width="1200" height="900" alt="Scribble Table on iPad: a rainbow, a sun and animal stamps on white paper, with crayons along the bottom of a yellow table.">
+</div>
+
+<section><div class="wrap">
+  <h2>What's inside</h2>
+  <div class="modes">
+    <div class="mode"><h3>Draw</h3><p>Marker, crayon, paint, rainbow, sparkles and stamps. Several fingers can draw at once.</p></div>
+    <div class="mode"><h3>Color in</h3><p>More than 200 pages, from bunnies and frogs to diggers and dinosaurs. The paint bucket fills up to the lines.</p></div>
+    <div class="mode"><h3>Keep</h3><p>Pictures save to an album on the device. Deleting one takes a long press.</p></div>
+  </div>
+  <div class="gallery">
+    <img src="img/color.webp" width="1200" height="900" loading="lazy" alt="A coloring page of a bunny holding a heart balloon, partly colored in.">
+    <img src="img/pages.webp" width="1200" height="900" loading="lazy" alt="The coloring pages, with a row of small pictures for choosing a group.">
+  </div>
+  <ul class="facts">
+    <li><b>Ads</b>None</li>
+    <li><b>Purchases</b>None</li>
+    <li><b>Internet</b>Not needed</li>
+    <li><b>Privacy</b>Collects nothing</li>
+  </ul>
+</div></section>
+
+<section id="privacy"><div class="wrap cols">
+  <h2>Privacy</h2>
+  <div class="prose">
+    <p class="updated">Last updated December 2026.</p>
+    <h3>What we collect</h3>
+    <p>Nothing. Scribble Table has no accounts, ads, analytics or tracking, and the app sends no information to us or to anyone else.</p>
+    <h3>Drawings</h3>
+    <p>Drawings and settings are saved only on the device. We can't see them. Deleting a drawing in the album, or deleting the app, removes them from the device. If the device is backed up, for example to iCloud, Apple's backup may include them.</p>
+    <h3>Saving a picture out of the app</h3>
+    <p>A grown-up can use Save this picture to open the iPad or iPhone share sheet and choose where that one picture goes, such as Photos. It sits behind a question for grown-ups. What happens next depends on the app you choose.</p>
+    <h3>Children</h3>
+    <p>The app is made for young children, so it's built to collect no personal information from anyone.</p>
+    <h3>If you email us</h3>
+    <p>We use your address and message only to answer you.</p>
+    <h3>Changes</h3>
+    <p>If a future version changes any of this, we'll update this page and the App Store privacy details first.</p>
+  </div>
+</div></section>
+
+<section id="support"><div class="wrap cols">
+  <h2>Support</h2>
+  <div class="prose">
+    <p>Email <a class="mail" href="mailto:support@clarkestudios.com">support@clarkestudios.com</a></p>
+    <p>Tell us your device and what happened. Please don't send photos of children.</p>
+    <h3>How do I open the grown-ups page?</h3>
+    <p>Hold the gear button for about two seconds, then type the answer to the question.</p>
+    <h3>How do I save a drawing to Photos?</h3>
+    <p>Open the drawing, open the grown-ups page, tap Save this picture and choose Save Image.</p>
+    <h3>How do I delete a drawing?</h3>
+    <p>Open the album and hold the bin on that picture until the ring fills.</p>
+    <h3>How do I keep my child in the app?</h3>
+    <p>Turn on Guided Access in Settings, under Accessibility. Then open Scribble Table and press the top button (or Home button) three times.</p>
+  </div>
+</div></section>
+</main>
+<footer><div class="wrap">
+  <span>© 2026 Clarke Studios</span>
+  <a href="mailto:support@clarkestudios.com">support@clarkestudios.com</a>
+</div></footer>
+</body>
+</html>
