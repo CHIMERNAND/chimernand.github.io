@@ -31,12 +31,13 @@
     [/Deleting the app removes them\./g, "Clearing this site's data in your browser removes them."],
     [/\bon this phone\b/g, "in this browser"],
     [/Friends can scan this with the iPhone camera, tap the link,/, "Friends can scan this with a phone, open the link on any device,"],
-    [/ Same invite links and App Clip join as Five Hundred\./, ""]
+    [/ Same invite links and App Clip join as Five Hundred\./, ""],
+    [/\bSound, haptics, coach\b/, "Sound, coach"] // a browser has none, and Settings leaves them out here
   ];
   const DESK_WORDS = [[/\b([Tt])ap (?=(?:an?|the|it|to|Join|Not now|Unlock|Players|Deal)\b)/g, (m, t) => (t === "T" ? "C" : "c") + "lick "]];
   function words(n) {
     if (n.nodeType === 3) {
-      let s = n.data; if (!/tap|phone|Apple|app\b|notification|App Clip/i.test(s)) return;
+      let s = n.data; if (!/tap|phone|Apple|app\b|notification|App Clip|haptic/i.test(s)) return;
       for (const [re, to] of desk() ? SITE_WORDS.concat(DESK_WORDS) : SITE_WORDS) s = s.replace(re, to);
       if (s !== n.data) n.data = s;
     } else if (n.nodeType === 1 && !/^(SCRIPT|STYLE|TEXTAREA|svg)$/.test(n.tagName)) n.childNodes.forEach(words);

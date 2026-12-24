@@ -2969,8 +2969,8 @@ function showRules(){
   const scoring=[`<li>Make your bid: score its value. Fall short: ${p.setToOpponents?"its value goes to the other team.":"lose its value."}</li>`,
     `<li>The defenders score 10 points for every trick they take${p.nullo?`, including against ${loose}`:""}.</li>`,
     p.slam==="floor250"?`<li>Taking all ten tricks scores at least 250.</li>`:p.slam==="bonus100"?`<li>Taking all ten tricks on a bid under ten adds 100.</li>`:"",
-    p.defendersWin?`<li>You win by reaching ${p.goal} on a hand where your team made its bid. Defenders can also reach ${p.goal} on trick points.</li>`:`<li>You win by reaching ${p.goal} on a hand where your team made its bid. Trick points alone never win the game.</li>`,
-    `<li>A team that drops to −500 loses.</li>`].join("");
+    p.defendersWin?`<li>You win by reaching ${p.goal} on a hand where your team made its bid. Defenders can also reach ${p.goal} on trick points. If both teams pass ${p.goal} on the same hand, the team that made its bid wins.</li>`:`<li>You win by reaching ${p.goal} on a hand where your team made its bid. Trick points alone never win the game.</li>`,
+    p.setToOpponents?"":`<li>A team that drops to −500 loses.</li>`].join(""); // Canadian: a missed bid goes to the other team, so no score ever drops
   ov.innerHTML=`<div class="rules-sheet">
     <div class="rules-top"><div><h3>How to play</h3><small>${esc(p.label)} rules</small></div><button id="rules-done" class="rules-done">Done</button></div>
     <div class="rules-body" tabindex="0" aria-label="Rules text">
@@ -4108,7 +4108,7 @@ function render(){
         ${dBtn("standard","Standard","Solid kitchen-table play.")}
         ${dBtn("strong","Strong",isUnlocked()?"Bots that think a few tricks ahead.":strongTrialLeft()?"Part of Full Table. Try one game free.":"Part of Full Table.",!isUnlocked())}
         ${dBtn("pro","Pro",isUnlocked()?"They look further ahead, think the last three tricks right through, and remember how you bid.":"Part of Full Table.",!isUnlocked())}
-        <p class="sub" style="margin:8px 2px 0">Each bot has its own style: West bids boldly, North is steady and East plays it safe.</p>
+        ${(paidLevel(state.aiLevel)&&!isUnlocked()?"standard":state.aiLevel||"standard")==="easy"?"":`<p class="sub bot-style" style="margin:8px 2px 0">Each bot has its own style: West bids boldly, North is steady and East plays it safe.</p>`}
         ${(()=>{const r=loadRivals(),lv=paidLevel(state.aiLevel)&&!isUnlocked()?"standard":state.aiLevel||"standard",x=r.vs[lv]||{w:0,l:0};return x.w+x.l?`<p class="sub rival-rec" style="margin:6px 2px 0">You against East &amp; West (${({easy:"Easy",standard:"Standard",strong:"Strong",pro:"Pro"})[lv]}): won ${x.w}, lost ${x.l}.</p>`:""})()}
         <button class="mode-btn primary" id="start-bots">Deal me in</button></div>`;
     } else if(mode==="live"){
@@ -4299,7 +4299,9 @@ function render(){
     if(lost!=null) return head+" "+(lost===mt?"Your team":t[lost])+" fell to −500.";
     return head+" "+(w===mt?"Your team":mt<0?t[w]:"They")+" reached "+rules().goal+".";};
   const doneWhy=()=>{const r=state.result;if(!r||r.reason==="hostLeft"||r.reason==="left")return "";
-    if(![0,1].some(k=>state.scores[k]<=-500))return "";
+    if(![0,1].some(k=>state.scores[k]<=-500)){ // both teams past the goal: the bidders who made it win, even on fewer points
+      const g=rules().goal,w=r.winner;
+      return r.reason==="reached500"&&state.bidder!=null&&w===state.bidder%2&&state.scores[1-w]>=g?"Both teams are past "+g+". The team that made its bid on this hand wins.":"";}
     const lh=state.lastHand||"", dn=lh.includes(rules().open)&&lh.includes("went down");
     return "A team that drops to −500 loses."+(dn?" A failed "+rules().open+" costs "+rules().openScore+", so it can end the game even on the first hand.":"");};
   const d=state.dealer, nx=nextDealer(d);

@@ -107,10 +107,10 @@ html.desk.keys .seat.me.turn .hrow:only-child > .card:nth-child(10)::after { con
 /* ---- Home, the game picker, Settings and Play with Friends: two columns, so they fit a computer window. ---- */
 html.desk .sheet { max-width:26rem; }
 @media (min-width: 900px), (max-aspect-ratio: 11/10) and (min-width: 640px) and (min-height: 620px) {
-  html.desk .home-wrap { box-sizing:border-box; max-width:calc(1120 * var(--d)); padding:0 0 calc(16 * var(--d)); display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); grid-auto-flow:row dense; align-content:start; gap:calc(13 * var(--d)) calc(18 * var(--d)); }
+  html.desk .home-wrap { box-sizing:border-box; max-width:calc(1120 * var(--d)); padding:0 0 calc(16 * var(--d)); display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); grid-auto-flow:row dense; align-content:start; gap:calc(11 * var(--d)) calc(18 * var(--d)); }
   html.desk .home-wrap > * { grid-column:1 / -1; margin:0; }
   html.desk .home-wrap > .home-card:not(.daily-card) { grid-column:auto; }
-  html.desk .home-card { padding:calc(18 * var(--d)) calc(24 * var(--d)); gap:calc(18 * var(--d)); border-radius:calc(22 * var(--d)); }
+  html.desk .home-card { padding:calc(12 * var(--d)) calc(24 * var(--d)); gap:calc(18 * var(--d)); border-radius:calc(22 * var(--d)); }
   html.desk .home-card .icon { width:calc(54 * var(--d)); height:calc(54 * var(--d)); font-size:1.7rem; }
   html.desk .home-card h2 { font-size:1.36rem; } html.desk .home-card p { font-size:.96rem; text-wrap:balance; }
   html.desk .home-kicker { font-size:.9rem; } html.desk .home-sub { font-size:1.06rem; } html.desk .home-title { font-size:3.3rem; }
@@ -119,7 +119,7 @@ html.desk .sheet { max-width:26rem; }
   html.desk .home-wrap > .hero { grid-column:1; grid-row:2 / span 3; justify-self:end; align-self:center; margin:0 calc(26 * var(--d)) calc(14 * var(--d)) 0; }
   html.desk .home-wrap:has(> .hero) > :is(.home-kicker, .home-title, .home-sub) { grid-column:2; text-align:left; }
   html.desk .home-wrap:has(> .hero) > .home-kicker { grid-row:2; align-self:end; margin-bottom:calc(-8 * var(--d)); }
-  html.desk .home-wrap:has(> .hero) > .home-title { grid-row:3; } html.desk .home-wrap:has(> .hero) > .home-title::after { margin-left:0; }
+  html.desk .home-wrap:has(> .hero) > .home-title { grid-row:3; font-size:3rem; white-space:nowrap; } html.desk .home-wrap:has(> .hero) > .home-title::after { margin-left:0; }
   html.desk .home-wrap:has(> .hero) > .home-sub { grid-row:4; margin-top:calc(-4 * var(--d)); }
   /* Today's hand in one line: words, the last seven days, Play. */
   html.desk .home-wrap > #daily-card > .daily-body { flex:1; display:grid; grid-template-columns:minmax(0,1fr) auto calc(150 * var(--d)); column-gap:calc(24 * var(--d)); align-items:center; }
