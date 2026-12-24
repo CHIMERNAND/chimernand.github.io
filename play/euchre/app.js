@@ -874,7 +874,7 @@ function renderHome(app){
       ${dBtn("easy","Easy","Forgiving bots. Undo is on. Good for learning.")}
       ${dBtn("standard","Standard","Solid kitchen-table play.")}
       ${dBtn("strong","Strong",isUnlocked()?"Bots that think the hand through.":strongTrialLeft()?"Part of Full Table. Try one game free.":"Part of Full Table.",!isUnlocked())}
-      <p class="sub" style="margin:8px 2px 0">Each bot has its own style: West calls boldly, North is steady and East plays it safe. They chat at the table too, like in Five Hundred. Sound, haptics, coach and felt match Five Hundred.</p>
+      <p class="sub bot-style" style="margin:8px 2px 0">${state.aiLevel==="strong"?"The bots chat at the table, like in Five Hundred.":"Each bot has its own style: West calls boldly, North is steady and East plays it safe. They chat at the table too, like in Five Hundred."} Sound, haptics, coach and felt match Five Hundred.</p>
       <button class="mode-btn primary" id="start-bots">Deal me in</button></div>`;
   } else if(mode==="settings"){
     const o=houseRules(), felt=feltChoice();
