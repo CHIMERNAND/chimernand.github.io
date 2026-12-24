@@ -1472,8 +1472,13 @@ function netMsg(e){
   if(k==="offline"||(typeof navigator!=="undefined"&&navigator.onLine===false)||/fetch|network|load failed|internet|timed? ?out|connection/i.test(k)) return NET_OFFLINE;
   return "The game server didn't answer. Check your connection and try again.";
 }
-async function netUser(){
-  if(NET.user) return NET.user;
+// Several things ask for the account at once when a new player joins from a link. They all wait for the same sign-up,
+// so one player never becomes two guests.
+function netUser(){
+  if(NET.user) return Promise.resolve(NET.user);
+  return NET.signingUp||(NET.signingUp=netSignUp().finally(()=>{ NET.signingUp=null; }));
+}
+async function netSignUp(){
   const s=netSb(); if(!s) throw new Error("offline");
   const got=await s.auth.getSession();
   let u=got&&got.data&&got.data.session&&got.data.session.user;
