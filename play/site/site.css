@@ -1,0 +1,178 @@
+/* Kitchen Table on a computer. Website only: scripts/pack-web-site.mjs adds this file to both games. The iPhone app
+   never loads it.
+   html.site  the website build
+   html.desk  the website on a computer (a mouse or trackpad); set in the page head, before anything is drawn
+   --d        one design pixel: 1px in a 1440 x 800 window. It grows and shrinks with the window, so the whole table
+              always fits, from a small laptop to a big monitor.
+   --f        the same for type, but it stops shrinking sooner, so words stay readable.
+   --ts       Settings > Text size, kept up to date by site.js. */
+html.desk { --d:clamp(.74px, min(100vw / 1440, 100vh / 800), 1.7px); --f:clamp(.88px, min(100vw / 1440, 100vh / 800), 1.6px); --ts:1; }
+/* A tall window: half a screen, or a pane beside something else. 1px in a 760 x 900 window (980 high with the bar an online table has on top). */
+@media (max-aspect-ratio: 11/10) and (min-width: 560px) and (min-height: 620px) { html.desk { --d:clamp(.62px, min(100vw / 760, 100vh / 900), 1.7px); --f:clamp(.8px, min(100vw / 760, 100vh / 900), 1.6px); } html.desk:has(#app > .tbl > .netbar) { --d:clamp(.62px, min(100vw / 760, 100vh / 980), 1.7px); --f:clamp(.8px, min(100vw / 760, 100vh / 980), 1.6px); } }
+@media (orientation: landscape), (max-aspect-ratio: 11/10) and (min-width: 560px) and (min-height: 620px) { html.desk { font-size:calc(17 * var(--f) * var(--ts)) !important; } }
+
+/* Haptics do nothing in a browser. */
+html.site label:has(> #fx-haptics) { display:none; }
+
+/* An invited guest's name. 16px or more, so a phone does not zoom in. */
+.kt-name { display:block; width:100%; box-sizing:border-box; margin:.5rem 0 .3rem; padding:.7rem .8rem; border-radius:.7rem; border:1px solid currentColor; background:none; color:inherit; font:inherit; font-size:max(16px, 1rem); }
+
+/* The hint in an empty box ("Table code") is too faint in Chrome and Edge. */
+html.site #app input::placeholder { color:inherit; opacity:.7; }
+
+/* Mouse: a pointer on everything you can press, and an answer when you point at it. */
+html.desk button:not(:disabled), html.desk select, html.desk label:has(> input[type=checkbox]) { cursor:pointer; }
+html.desk button:not(:disabled):hover { filter:brightness(1.12); }
+html.desk .seat.me .card[role=button] { transition:translate .12s ease-out, transform .12s ease-out, box-shadow .12s; }
+html.desk .seat.me .card[role=button]:not(.bad, .sel, [aria-disabled=true]):is(:hover, :focus-visible) { translate:0 calc(-9 * var(--d)); }
+/* The lifted card still answers along its bottom edge, so it does not flicker there. */
+html.desk .seat.me .card[role=button]:not(.bad, [aria-disabled=true]):hover::before { content:""; position:absolute; inset:0 0 calc(-10 * var(--d)); }
+@media (prefers-reduced-motion: reduce) { html.desk .seat.me .card[role=button] { transition:none; } }
+
+/* Keyboard: the number to press, on each card, once a key has been used. */
+html.desk.keys .seat.me.turn .hrow:only-child { counter-reset:k; }
+html.desk.keys .seat.me.turn .hrow:only-child > .card { counter-increment:k; }
+html.desk.keys .seat.me.turn .hrow:only-child > .card[role=button]::after { content:counter(k); position:absolute; inset:auto auto calc(5 * var(--d)) calc(5 * var(--d)); width:auto; height:auto; min-width:1.15rem; padding:.1rem .2rem; box-sizing:border-box;
+  border-radius:.35rem; background:#1b1714; color:#f6efe4; font:600 .74rem/1.15 "Avenir Next","Segoe UI",sans-serif; text-align:center; }
+html.desk.keys .seat.me.turn .hrow:only-child > .card:nth-child(10)::after { content:"0"; }
+.kt-keys kbd, .kt-keylist kbd { display:inline-block; min-width:1.5em; padding:.12em .4em; box-sizing:border-box; border-radius:.35em; border:1px solid currentColor; font:600 .86em/1.3 "Avenir Next","Segoe UI",sans-serif; text-align:center; }
+#app .footer > .kt-keys { background:none; border:0; box-shadow:none; opacity:.78; font-size:.86rem; padding:calc(6 * var(--d)) calc(8 * var(--d)); }
+#app .footer > .kt-keys:hover { opacity:1; }
+.kt-keylist { display:grid; grid-template-columns:auto 1fr; gap:.5rem .9rem; align-items:baseline; margin:.2rem 0 1rem; }
+.kt-keylist dt { white-space:nowrap; } .kt-keylist dd { margin:0; }
+.kt-scan { text-align:center; } .kt-scan svg { width:min(13rem, 34vh); height:auto; border-radius:10px; }
+
+/* ---- The table. Your cards run along the bottom; the score, the coach and your choices fill the right-hand column,
+   with the buttons at the bottom, next to your hand. Online tables keep their footer in its own space. ---- */
+@media (orientation: landscape) and (min-width: 760px) and (min-height: 521px), (max-aspect-ratio: 11/10) and (min-width: 560px) and (min-height: 620px) {
+  html.desk { --cw:calc(100 * var(--d)); --card:calc(100 * var(--d)); --avatar:calc(64 * var(--d)); }
+  html.desk #app:has(> .tbl) { box-sizing:border-box; min-height:100vh; padding:calc(10 * var(--d)) calc(26 * var(--d)); }
+  html.desk #app > .tbl { box-sizing:border-box; max-width:calc(1560 * var(--d)); height:calc(100vh - 20 * var(--d)); min-height:0; margin:0 auto; display:grid;
+    grid-template-columns:minmax(0,1fr) clamp(calc(350 * var(--d)), 23rem, 40vw); grid-template-rows:auto auto minmax(0,1fr) auto auto;
+    grid-template-areas:"net net" "arena hud" "arena side" "me side" "me foot"; gap:calc(8 * var(--d)) calc(38 * var(--d)); }
+  html.desk #app > .tbl > .netbar { grid-area:net; margin:0; }
+  html.desk #app > .tbl > .hud { grid-area:hud; width:auto; margin:0; grid-template-columns:calc(52 * var(--d)) minmax(0,1fr) auto; gap:calc(12 * var(--d)); }
+  html.desk #app > .tbl > .side { grid-area:side; align-self:stretch; box-sizing:border-box; display:flex; flex-direction:column; gap:calc(10 * var(--d)); width:auto; max-width:none; min-height:0; max-height:none; overflow-y:auto; margin:calc(-4 * var(--d)); padding:calc(4 * var(--d)); }
+  html.desk #app > .tbl > .seat.me { grid-area:me; margin:0; padding:0; }
+  html.desk #app > .tbl > .footer { grid-area:foot; display:flex; flex-flow:row wrap; justify-content:flex-end; align-items:center; gap:calc(8 * var(--d)); margin:0; }
+  html.desk #app > .tbl > .footer > :not(button) { flex-basis:100%; margin:0; }
+
+  html.desk #app .icon-btn { width:calc(52 * var(--d)); height:calc(52 * var(--d)); border-radius:calc(14 * var(--d)); font-size:1.4rem; }
+  html.desk #app .contract .big { font-size:1.38rem; } html.desk #app .contract .small { font-size:.92rem; }
+  html.desk #app .score { font-size:1rem; padding:calc(8 * var(--d)) calc(14 * var(--d)); column-gap:calc(14 * var(--d)); } html.desk #app .score small { font-size:.84rem; }
+
+  html.desk #app > .tbl > .arena { grid-area:arena; min-height:0; box-sizing:border-box; margin:calc(8 * var(--d)) calc(10 * var(--d)) calc(14 * var(--d)); padding:calc(14 * var(--d)) calc(18 * var(--d)); border-radius:calc(96 * var(--d));
+    grid-template-columns:calc(150 * var(--d)) minmax(0,1fr) calc(150 * var(--d)); grid-template-rows:auto minmax(0,1fr); gap:calc(6 * var(--d)); }
+  html.desk #app > .tbl > .arena::after { inset:calc(-11 * var(--d)); border-radius:calc(107 * var(--d)); }
+  html.desk #app .arena > .center { container-type:size; align-self:stretch; justify-self:stretch; min-height:0; gap:calc(12 * var(--d)); }
+  html.desk #app .trick { flex:1 1 auto; width:min(100%, calc(580 * var(--d))); height:auto; min-height:0; }
+  html.desk #app .trick .played .card { --cw:min(calc(118 * var(--d)), 27cqh); }
+  html.desk #app .trick .played.p0 { top:76%; } html.desk #app .trick .played.p2 { top:24%; }
+  html.desk #app .trick .played.p1 { left:24%; } html.desk #app .trick .played.p3 { left:76%; }
+  html.desk #app .upcard .played.up .card { --cw:min(calc(118 * var(--d)), 44cqh); }
+  html.desk #app .trick-note { flex:none; margin-top:calc(8 * var(--d)); font-size:1.05rem; }
+
+  html.desk #app .nm { font-size:1.05rem; max-width:calc(150 * var(--d)); } html.desk #app .seat.me .nm { max-width:none; }
+  html.desk #app .role { font-size:.82rem; } html.desk #app .chip { font-size:.84rem; padding:.16rem .6rem; }
+  html.desk #app .who { gap:calc(8 * var(--d)); } html.desk #app .avatar { font-size:calc(24 * var(--d)); }
+  html.desk #app .seat.me .who { justify-content:center; margin:0 0 calc(8 * var(--d)); font-size:1rem; } html.desk #app .seat.me:has(.card.sel) .who { margin-bottom:calc(18 * var(--d)); }
+  html.desk #app .seat:not(.me) .card.back { width:calc(40 * var(--d)); height:calc(56 * var(--d)); border-radius:calc(5 * var(--d)); }
+  html.desk #app .seat:not(.me) .card.back + .card.back { margin-left:calc(-30 * var(--d)) !important; }
+  html.desk #app .seat.me .fan { row-gap:max(16px, calc(14 * var(--d))); }
+
+  /* The right-hand column: whatever you read or press next sits at the bottom, level with your cards. */
+  html.desk #app .side > .coach, html.desk #app .side > .panel.summary, html.desk #app .side > :is(.pad, .actionbar):first-child, html.desk #app .side > :not(.coach) + :is(.pad, .actionbar) { margin-top:auto; }
+  html.desk #app .side > .coach + :is(.pad, .actionbar) { margin-top:0; }
+  html.desk #app .coach { font-size:1.02rem; padding:calc(12 * var(--d)) calc(16 * var(--d)); }
+  html.desk #app .pad { padding:calc(14 * var(--d)); gap:calc(9 * var(--d)); } html.desk #app .pad .row { gap:calc(8 * var(--d)); }
+  html.desk #app .pad .row button { font-size:1.04rem; min-height:calc(46 * var(--d)); padding:calc(8 * var(--d)) calc(6 * var(--d)); } html.desk #app .pad-head { font-size:.95rem; }
+  html.desk #app .side > .actionbar > button { flex:1 1 auto; min-height:calc(50 * var(--d)); }
+  html.desk #app .actionbar button, html.desk #app .footer > button:not(.kt-keys) { font-size:1.04rem; padding:calc(9 * var(--d)) calc(20 * var(--d)); }
+  html.desk #app .side > .panel { width:auto; max-width:none; padding:calc(14 * var(--d)) calc(18 * var(--d)); } html.desk #app .side > .panel .res { font-size:1rem; } html.desk #app .side > .panel .result { font-size:1.36rem; }
+}
+
+/* The same table in a tall window: the score on top, then the table, the coach beside your choices, and your cards. */
+@media (max-aspect-ratio: 11/10) and (min-width: 560px) and (min-height: 620px) {
+  html.desk #app:has(> .tbl) { padding-inline:calc(20 * var(--d)); }
+  html.desk #app > .tbl { max-width:calc(940 * var(--d)); grid-template-columns:minmax(0,1fr); grid-template-rows:auto auto minmax(0,1fr) auto auto auto; grid-template-areas:"net" "hud" "arena" "side" "me" "foot"; }
+  html.desk #app > .tbl > .arena > :is(.pos-left, .pos-right) { grid-row:1 / 3; align-self:center; } html.desk #app > .tbl > .arena > .pos-top { grid-row:1; } html.desk #app > .tbl > .arena > .center { display:flex; }
+  html.desk #app > .tbl > .arena { border-radius:calc(72 * var(--d)); } html.desk #app > .tbl > .arena::after { border-radius:calc(83 * var(--d)); }
+  html.desk #app > .tbl > .side { flex-flow:row wrap; align-items:center; overflow:visible; } html.desk #app > .tbl > .side:has(> .pad) { align-items:stretch; } html.desk #app > .tbl > .side > .pad { text-wrap:balance; }
+  html.desk #app > .tbl > .side > * { flex:1 1 calc(400 * var(--d)); margin-top:0; } html.desk #app > .tbl > .side > .coach { flex:1 1 calc(240 * var(--d)); align-content:center; }
+  html.desk #app > .tbl > .side > .log { flex:1 1 100%; text-align:center; } html.desk #app > .tbl > .side:has(> .pad) > .log { display:none; }
+  html.desk #app > .tbl > .seat.me .hrow > .card:is(:hover, :focus-visible):not(:last-child) { z-index:auto; }
+}
+@media (max-width: 559px) { html.desk #app .kt-keys { display:none; } }
+
+/* ---- Home, the game picker, Settings and Play with Friends: two columns, so they fit a computer window. ---- */
+html.desk .sheet { max-width:26rem; }
+@media (min-width: 900px), (max-aspect-ratio: 11/10) and (min-width: 640px) and (min-height: 620px) {
+  html.desk .home-wrap { box-sizing:border-box; max-width:calc(1120 * var(--d)); padding:0 0 calc(16 * var(--d)); display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); grid-auto-flow:row dense; align-content:start; gap:calc(13 * var(--d)) calc(18 * var(--d)); }
+  html.desk .home-wrap > * { grid-column:1 / -1; margin:0; }
+  html.desk .home-wrap > .home-card:not(.daily-card) { grid-column:auto; }
+  html.desk .home-card { padding:calc(18 * var(--d)) calc(24 * var(--d)); gap:calc(18 * var(--d)); border-radius:calc(22 * var(--d)); }
+  html.desk .home-card .icon { width:calc(54 * var(--d)); height:calc(54 * var(--d)); font-size:1.7rem; }
+  html.desk .home-card h2 { font-size:1.36rem; } html.desk .home-card p { font-size:.96rem; text-wrap:balance; }
+  html.desk .home-kicker { font-size:.9rem; } html.desk .home-sub { font-size:1.06rem; } html.desk .home-title { font-size:3.3rem; }
+  html.desk .home-wrap > .hero { width:calc(300 * var(--d)); height:calc(150 * var(--d)); } html.desk .home-wrap > .hero .card { --cw:calc(92 * var(--d)); }
+  /* Cards on the left, the name on the right. */
+  html.desk .home-wrap > .hero { grid-column:1; grid-row:2 / span 3; justify-self:end; align-self:center; margin:0 calc(26 * var(--d)) calc(14 * var(--d)) 0; }
+  html.desk .home-wrap:has(> .hero) > :is(.home-kicker, .home-title, .home-sub) { grid-column:2; text-align:left; }
+  html.desk .home-wrap:has(> .hero) > .home-kicker { grid-row:2; align-self:end; margin-bottom:calc(-8 * var(--d)); }
+  html.desk .home-wrap:has(> .hero) > .home-title { grid-row:3; } html.desk .home-wrap:has(> .hero) > .home-title::after { margin-left:0; }
+  html.desk .home-wrap:has(> .hero) > .home-sub { grid-row:4; margin-top:calc(-4 * var(--d)); }
+  /* Today's hand in one line: words, the last seven days, Play. */
+  html.desk .home-wrap > #daily-card > .daily-body { flex:1; display:grid; grid-template-columns:minmax(0,1fr) auto calc(150 * var(--d)); column-gap:calc(24 * var(--d)); align-items:center; }
+  html.desk .home-wrap > #daily-card > .daily-body > * { grid-column:1; margin:0; } html.desk .home-wrap > #daily-card > .daily-body > p { margin-top:.15rem; }
+  html.desk .home-wrap > #daily-card > .daily-body > .daily-row { grid-column:2; grid-row:1 / span 3; } html.desk .home-wrap > #daily-card > .daily-body > button { grid-column:3; grid-row:1 / span 3; width:100%; }
+  html.desk .home-wrap > #gn-banner { display:flex; align-items:center; margin:0 !important; padding:calc(10 * var(--d)) calc(24 * var(--d)) !important; } html.desk .home-wrap:has(> #site-card) > #gn-banner:not(:last-child) { grid-column:auto; }
+  html.desk .home-wrap > #gn-banner > p { margin:0; }
+
+  /* Card Night: two big cards in the middle of the window. */
+  html.desk .home-wrap:has(> #pick-500) { min-height:calc(100vh - 36px); align-content:center; max-width:calc(1000 * var(--d)); row-gap:calc(18 * var(--d)); }
+  html.desk .home-wrap:has(> #pick-500) > .home-sub { margin-bottom:calc(14 * var(--d)); }
+  html.desk :is(#pick-500, #pick-euchre) { padding:calc(34 * var(--d)) calc(30 * var(--d)); } html.desk :is(#pick-500, #pick-euchre) .icon { width:calc(76 * var(--d)); height:calc(76 * var(--d)); font-size:2.3rem; } html.desk :is(#pick-500, #pick-euchre) h2 { font-size:1.7rem; }
+
+  /* Play the Bots: the levels side by side, and the button in the middle. */
+  html.desk .home-wrap > .sub-panel:has(> .diff-btn) { display:grid; grid-template-columns:repeat(auto-fit, minmax(calc(225 * var(--d)), 1fr)); gap:calc(10 * var(--d)); }
+  html.desk .home-wrap > .sub-panel:has(> .diff-btn) > * { margin:0; } html.desk .home-wrap > .sub-panel:has(> .diff-btn) > :not(.diff-btn) { grid-column:1 / -1; }
+  html.desk #start-bots { justify-self:center; width:auto; min-width:calc(340 * var(--d)); }
+  /* Settings and Play with Friends read down the left column, then the right. */
+  html.desk :is(.settings-panel, .home-wrap > .sub-panel:has(#net-create)) { padding:calc(18 * var(--d)) calc(24 * var(--d)); }
+  html.desk :is(.settings-panel, .sub-panel > div:has(> #net-create)) { columns:2; column-gap:calc(44 * var(--d)); }
+  html.desk :is(.settings-panel, .sub-panel > div:has(> #net-create)) > * { break-inside:avoid; }
+  html.desk :is(.settings-panel, .sub-panel > div:has(> #net-create)) > :is(h3, label:not(:has(input))) { break-after:avoid; }
+  /* Play with Friends is tall. While it is open the rest of Home makes room: the name moves up beside "Games" and the
+     other choices shrink to one line, so the whole panel is in view. */
+  html.desk .home-wrap:has(> #live-card + .sub-panel) > :is(.hero, .home-kicker, .home-sub) { display:none; }
+  html.desk .home-wrap:has(> #live-card + .sub-panel) > .home-title { grid-area:1 / 1 / 2 / -1; justify-self:end; align-self:center; margin:0; font-size:2rem; }
+  html.desk .home-wrap:has(> #live-card + .sub-panel) > .home-title::after { display:none; }
+  html.desk .home-wrap:has(> #live-card + .sub-panel) > .page-head { grid-area:1 / 1 / 2 / -1; }
+  html.desk .home-wrap:has(> #live-card + .sub-panel) > .home-card:not(.daily-card, #site-card, #site-install) { padding-block:calc(9 * var(--d)); }
+  html.desk .home-wrap:has(> #live-card + .sub-panel) > .home-card:not(.daily-card, #site-card, #site-install) p { display:none; }
+  /* A table that has not started: the code and the seats on the left; the rules, the pace and Start on the right. */
+  html.desk .home-wrap:has(> #net-leave) { display:block; columns:2; column-gap:calc(44 * var(--d)); }
+  html.desk .home-wrap:has(> #net-leave) > * { margin:0 0 calc(12 * var(--d)); break-inside:avoid; }
+  html.desk .home-wrap:has(> #net-leave) > :is(.row, h2, h2 + .sub) { column-span:all; }
+  html.desk .home-wrap:has(> #net-leave) > div:has(> #net-invite) { margin-top:0 !important; } html.desk #app .home-wrap > div > #net-invite { margin-top:calc(12 * var(--d)); }
+  html.desk .home-wrap:has(> #net-leave) > select { width:100%; }
+  html.desk .home-wrap:has(> #net-leave) > ul { padding-left:1.2rem; line-height:1.9; }
+  html.desk .home-wrap:has(> #net-leave) > ul + * { break-before:column; }
+  html.desk .home-wrap:has(> #net-leave) > :is(h3, label) { break-after:avoid; }
+  html.desk .home-wrap:has(> #net-leave) > label { margin-bottom:calc(5 * var(--d)) !important; } html.desk .home-wrap > #lobby-rules-line { margin-bottom:calc(12 * var(--d)) !important; }
+  html.desk #lobby-rules-peek { min-height:0 !important; padding-block:0 !important; }
+  html.desk .home-wrap > .settings-panel > #lobby-start { column-span:all; }
+  html.desk .home-wrap > #net-players { float:left; width:48.5%; } html.desk .home-wrap > #net-players + #net-leave { float:right; width:48.5%; }
+}
+/* In a tall window the cards sit above the name, as on a phone. */
+@media (max-aspect-ratio: 11/10) and (min-width: 640px) and (min-height: 620px) {
+  html.desk .home-wrap > .hero { grid-column:1 / -1; grid-row:auto; justify-self:center; width:calc(260 * var(--d)); height:calc(130 * var(--d)); margin:calc(-36 * var(--d)) 0 0; } html.desk .home-wrap > .hero .card { --cw:calc(80 * var(--d)); }
+  html.desk .home-wrap:has(> .hero) > :is(.home-kicker, .home-title, .home-sub) { grid-column:1 / -1; grid-row:auto; margin:0; text-align:center; }
+  html.desk .home-wrap:has(> .hero) > .home-title::after { margin-left:auto; }
+  html.desk .home-card { padding:calc(15 * var(--d)) calc(20 * var(--d)); }
+  html.desk .home-wrap > #daily-card > .daily-body { grid-template-columns:minmax(0,1fr) calc(150 * var(--d)); row-gap:calc(3 * var(--d)); } html.desk .home-wrap > #daily-card > .daily-body > * { grid-column:1 / -1; }
+  html.desk .home-wrap > #daily-card > .daily-body > .daily-row { grid-column:1; grid-row:auto; } html.desk .home-wrap > #daily-card > .daily-body > button { grid-column:2; grid-row:auto; }
+}
+
+/* The main button in a bid pad (Bid, Order it up) had dark words on dark blue. */
+html.site .pad .row button.primary:not(:disabled) { background:linear-gradient(180deg, #f3e6cf, var(--sand)); color:#1b1714; border-color:transparent; }
