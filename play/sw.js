@@ -1,7 +1,7 @@
 // Keeps the website version playable without internet (bots only). scripts/pack-web-site.mjs fills in VERSION and FILES
 // and puts this file at the top of the packed site. The newest files always win: the saved copy is used only when the
 // network fails or takes more than four seconds. Other sites (online tables) are never touched.
-const VERSION = "aa6266ccb561", FILES = ["euchre/app.js","euchre/engine.js","euchre/index.html","euchre/net.js","index.html","site/favicon-48.png","site/icon-180.png","site/icon-192.png","site/icon-512.png","site/manifest.webmanifest","site/site.css","site/site.js","vendor/README.md","vendor/qrcode-LICENSE.txt","vendor/qrcode.js","vendor/supabase-LICENSE.txt","vendor/supabase.js"];
+const VERSION = "9fb5f1f4d206", FILES = ["euchre/app.js","euchre/engine.js","euchre/index.html","euchre/net.js","index.html","site/favicon-48.png","site/icon-180.png","site/icon-192.png","site/icon-512.png","site/manifest.webmanifest","site/site.css","site/site.js","vendor/README.md","vendor/qrcode-LICENSE.txt","vendor/qrcode.js","vendor/supabase-LICENSE.txt","vendor/supabase.js"];
 const CACHE = "kitchen-table-" + VERSION;
 self.addEventListener("install", e => e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES)).then(() => self.skipWaiting())));
 self.addEventListener("activate", e => e.waitUntil(caches.keys()
