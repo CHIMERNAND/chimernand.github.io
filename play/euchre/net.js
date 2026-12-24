@@ -66,8 +66,12 @@
     NET.sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON, { auth: { storage: authStorage(), storageKey: "kt500-auth", persistSession: true, autoRefreshToken: true, detectSessionInUrl: false } });
     return NET.sb;
   }
-  async function netUser() {
-    if (NET.user) return NET.user;
+  // Everything that asks for the account at the same moment waits for the same sign-up, so one player never becomes two guests.
+  function netUser() {
+    if (NET.user) return Promise.resolve(NET.user);
+    return NET.signingUp || (NET.signingUp = netSignUp().finally(() => { NET.signingUp = null; }));
+  }
+  async function netSignUp() {
     const s = netSb(); if (!s) throw new Error("offline");
     const got = await s.auth.getSession();
     let u = got && got.data && got.data.session && got.data.session.user;
