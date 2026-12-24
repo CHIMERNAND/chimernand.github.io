@@ -21,6 +21,9 @@
 .rules .play p { color: #d9d3c2; margin: 0 0 1rem; }
 .rules .play .get { display: inline-block; background: #e8c98a; color: #0d2a33; text-decoration: none; font-weight: 600; font-size: .95rem; border-radius: 999px; padding: .65rem 1.3rem; }
 .rules .play .get:hover { background: #f1dcae; color: #0d2a33; }
+.rules .play .get { margin-right: .6rem; }
+.rules .play .get.web { background: none; color: #e8c98a; box-shadow: inset 0 0 0 1.5px #e8c98a; margin: .6rem 0 0; }
+.rules .play .get.web:hover { background: rgba(232, 201, 138, .14); }
 .rules .play .more { margin: 1rem 0 0; font-size: .9rem; }
 .rules .play .more a { color: #e8c98a; }
 .rules .cards { list-style: none; padding: 0; display: grid; gap: 1rem; grid-template-columns: repeat(2, minmax(0, 1fr)); }
